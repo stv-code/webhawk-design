@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — WebHawk Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --hawk-purple: #7B00D4; --hawk-magenta: #B300D4; --hawk-gold: #F0A500;
+    --hawk-dark: #0D0018; --hawk-card: #130026; --hawk-border: rgba(123,0,212,0.25);
+    --hawk-text: #E8DCFF; --hawk-muted: #9880BB; --white: #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--hawk-dark); color: var(--hawk-text); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 60px; background: rgba(13,0,24,0.85); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hawk-border);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo img { height: 42px; }
+  .nav-logo-text { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--hawk-muted); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--hawk-purple) !important; color: var(--white) !important; padding: 10px 22px; border-radius: 6px; font-weight: 600 !important; }
+
+  .page-hero {
+    padding: 160px 60px 70px; text-align: center;
+    background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(123,0,212,0.14) 0%, transparent 70%);
+  }
+  .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hawk-purple); margin-bottom: 12px; }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; color: var(--white); margin-bottom: 16px; }
+  .hero-sub { font-size: 1.05rem; color: var(--hawk-muted); max-width: 460px; margin: 0 auto; line-height: 1.7; }
+
+  /* CONTACT LAYOUT */
+  .contact-wrapper {
+    padding: 70px 60px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 70px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* INFO COLUMN */
+  .contact-info h2 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+  .contact-info p { font-size: 0.93rem; color: var(--hawk-muted); line-height: 1.7; margin-bottom: 40px; }
+
+  .info-items { display: flex; flex-direction: column; gap: 28px; }
+  .info-item { display: flex; align-items: flex-start; gap: 16px; }
+  .info-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(123,0,212,0.15); border: 1px solid var(--hawk-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .info-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hawk-purple); margin-bottom: 4px; }
+  .info-value { font-size: 0.93rem; color: var(--hawk-text); }
+
+  .trust-badges { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 48px; }
+  .trust-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; color: var(--hawk-muted);
+  }
+  .trust-badge::before { content: '✓'; color: var(--hawk-purple); font-weight: 700; }
+
+  /* FORM */
+  .contact-form-card {
+    background: var(--hawk-card); border: 1px solid var(--hawk-border);
+    border-radius: 20px; padding: 44px 40px;
+  }
+  .form-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 28px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--hawk-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+
+  input, textarea, select {
+    width: 100%; padding: 12px 16px;
+    background: rgba(123,0,212,0.07);
+    border: 1px solid var(--hawk-border);
+    border-radius: 8px; color: var(--hawk-text);
+    font-family: 'Inter', sans-serif; font-size: 0.93rem;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--hawk-purple);
+    background: rgba(123,0,212,0.12);
+  }
+  input::placeholder, textarea::placeholder { color: var(--hawk-muted); }
+  select option { background: var(--hawk-dark); }
+  textarea { min-height: 130px; resize: vertical; }
+
+  .budget-options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .budget-option {
+    padding: 8px 16px; border-radius: 6px;
+    border: 1px solid var(--hawk-border); background: transparent;
+    color: var(--hawk-muted); font-size: 0.85rem; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
+  }
+  .budget-option.selected, .budget-option:hover {
+    border-color: var(--hawk-purple); color: var(--white); background: rgba(123,0,212,0.15);
+  }
+
+  .btn-submit {
+    width: 100%; padding: 14px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--hawk-purple), var(--hawk-magenta));
+    color: var(--white); font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: opacity 0.2s, transform 0.2s; margin-top: 8px;
+    letter-spacing: 0.01em;
+  }
+  .btn-submit:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  .form-note { font-size: 0.8rem; color: var(--hawk-muted); text-align: center; margin-top: 14px; }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .success-msg .check { font-size: 3rem; margin-bottom: 16px; }
+  .success-msg h3 { font-family: 'Syne', sans-serif; color: var(--white); font-size: 1.4rem; margin-bottom: 10px; }
+  .success-msg p { color: var(--hawk-muted); }
+
+  footer { background: #08000F; padding: 40px 60px 32px; border-top: 1px solid var(--hawk-border); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--hawk-muted); }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; } .nav-links { display: none; }
+    .page-hero { padding: 120px 24px 50px; }
+    .contact-wrapper { grid-template-columns: 1fr; padding: 50px 24px 70px; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px 24px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpg" alt="WebHawk Design Logo">
+    <span class="nav-logo-text">WebHawk Design</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="contact.html" style="color:white;" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="section-label">Contact Us</div>
+  <h1>Let's build something great</h1>
+  <p class="hero-sub">Tell us about your project. We'll review it and get back to you within 24 hours with a plan.</p>
+</div>
+
+<div class="contact-wrapper">
+
+  <!-- INFO -->
+  <div class="contact-info">
+    <h2>What happens next?</h2>
+    <p>Fill in the form, we'll review your brief, then schedule a free 30-minute discovery call to explore scope, timeline, and budget — no pressure, no sales script.</p>
+
+    <div class="info-items">
+      <div class="info-item">
+        <div class="info-icon">&#9993;</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value">hello@webhawkdesign.com</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">&#128337;</div>
+        <div>
+          <div class="info-label">Response Time</div>
+          <div class="info-value">Within 24 hours, Mon–Fri</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">&#127758;</div>
+        <div>
+          <div class="info-label">Where We Work</div>
+          <div class="info-value">Remote-first — clients worldwide</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge">Free initial consultation</div>
+      <div class="trust-badge">Fixed-price quotes</div>
+      <div class="trust-badge">No lock-in contracts</div>
+      <div class="trust-badge">Full ownership handover</div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="contact-form-card">
+    <div class="form-title">Tell us about your project</div>
+
+    <form id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Jane Smith" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@company.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="company">Company / Website (optional)</label>
+        <input type="text" id="company" placeholder="My Company GmbH">
+      </div>
+
+      <div class="form-group">
+        <label for="service">What do you need?</label>
+        <select id="service">
+          <option value="">Select a service...</option>
+          <option>Web Design</option>
+          <option>E-Commerce / Onlineshop</option>
+          <option>Affiliate Marketing Setup</option>
+          <option>Full Package (Design + E-Commerce)</option>
+          <option>Something else</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Approximate Budget</label>
+        <div class="budget-options">
+          <button type="button" class="budget-option" onclick="selectBudget(this)">Under €1k</button>
+          <button type="button" class="budget-option" onclick="selectBudget(this)">€1k–€3k</button>
+          <button type="button" class="budget-option" onclick="selectBudget(this)">€3k–€8k</button>
+          <button type="button" class="budget-option" onclick="selectBudget(this)">€8k+</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Project Description</label>
+        <textarea id="message" placeholder="Tell us what you're building, your goals, and any deadlines..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Send My Brief &#8594;</button>
+      <p class="form-note">No spam, ever. We'll only reply about your project.</p>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <div class="check">&#10003;</div>
+      <h3>Brief received!</h3>
+      <p>We'll be in touch within 24 hours. Looking forward to working with you.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <span>&copy; 2025 WebHawk Design. All rights reserved.</span>
+    <span>Built to fly higher.</span>
+  </div>
+</footer>
+
+<script>
+  function selectBudget(el) {
+    document.querySelectorAll('.budget-option').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+</body>
+</html>
